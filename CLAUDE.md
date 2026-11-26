@@ -1,6 +1,6 @@
 # Campus 54 website
 
-The landing page for Campus 54, a free, fully virtual global AI summit by NSK AI (28–30 January 2027). It lives at campus54.nskai.org (its own Vercel project, GitHub repo nskai-edtech/campus54).
+The landing page for Campus 54, a free, fully virtual global AI summit by NSK AI (28–30 January 2027). It lives at campus54.nskai.org on Cloudflare Pages (project `campus54` in the NSK AI Cloudflare account, also at campus54.pages.dev; GitHub repo nskai-edtech/campus54). Moved from Vercel in November 2026.
 
 ## Files
 - `index.html` — the whole page. All English text is written here.
@@ -19,7 +19,16 @@ The landing page for Campus 54, a free, fully virtual global AI summit by NSK AI
 - The page must work on a phone (390px wide): check the sticky apply bar, the language switch and that nothing overlaps.
 - Respect `prefers-reduced-motion` for any new animation.
 
+## Deploy (Cloudflare Pages, no Git integration)
+Deploy only the public files, so CLAUDE.md, README.md and functions/ are not uploaded as pages. From the repo root (functions/ is picked up from there):
+```
+S=$(mktemp -d) && git ls-files | grep -v -e '^functions/' -e '^CLAUDE.md$' -e '^README.md$' | tar -cf - -T - | tar -xf - -C "$S"
+env -u CLOUDFLARE_API_TOKEN npx wrangler pages deploy "$S" --project-name campus54 --branch main
+```
+The CLOUDFLARE_API_TOKEN in the shell cannot use Pages, so unset it and use the `wrangler login` session. Uploads sometimes fail with "fetch failed": just retry.
+
 ## Checks
+- Local preview with the API: `npx wrangler pages dev .` (needs a `.dev.vars` file with the two Upstash keys for the ranking).
 - Preview: `python -m http.server 8000`, then open http://localhost:8000 and http://localhost:8000/?lang=fr
 - Missing French keys:
   `python -c "import re;h=open('index.html').read();j=open('i18n.js').read();k=set(re.findall(r'data-i18n=\"([^\"]+)\"',h));f=set(re.findall(r'^\s*\"([^\"]+)\":',j,re.M));print(sorted(k-f) or 'all translated')"`
@@ -30,7 +39,7 @@ The landing page for Campus 54, a free, fully virtual global AI summit by NSK AI
 
 ## Rock Run (the game at /play)
 - `play/` is the game: `index.html`, `game.js` (all game logic, EN/FR text inside), `play.css`, `sw.js` (offline support, controls /play/ only), `manifest.webmanifest`.
-- `api/score.js` saves a score, `api/leaderboard.js` returns the top 50 players. Both use Upstash Redis through `api/_redis.js` (keys start with `c54:`). The Vercel project needs `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Without them the game still plays and says the ranking is unavailable.
+- `functions/api/score.js` saves a score, `functions/api/leaderboard.js` returns the top 50 players. They are Cloudflare Pages Functions and use Upstash Redis through `functions/_redis.js` (keys start with `c54:`). The Pages project has `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` set as secrets. Without them the game still plays and says the ranking is unavailable.
 - Names are unique: the first player to use a name owns it (`c54:name:<lowercased name>` holds their player id), and anyone else gets a 409 and is asked for another. Renaming frees the old name. Limits: 20 scores per minute per IP, scores above 2000 points per second played are refused, names are cleaned.
 - Offline: scores are kept in the browser (`c54-pending`) and sent when the device is online again.
 - After changing any game file, bump `VERSION` in `play/sw.js`, or returning players keep the old copy.

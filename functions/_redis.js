@@ -1,10 +1,10 @@
 // Minimal Upstash Redis REST client (no npm packages, so the site keeps no build step).
-// Needs UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN in the Vercel project.
+// Needs UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN in the Cloudflare Pages project settings.
 // Every key the game uses starts with "c54:" so it can share a database safely.
 
-async function pipeline(commands) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+export async function pipeline(env, commands) {
+  const url = env.UPSTASH_REDIS_REST_URL;
+  const token = env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) throw new Error("not-configured");
   const res = await fetch(url.replace(/\/$/, "") + "/pipeline", {
     method: "POST",
@@ -20,4 +20,9 @@ async function pipeline(commands) {
   });
 }
 
-module.exports = { pipeline };
+export function json(status, data, cache = "no-store") {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": cache },
+  });
+}

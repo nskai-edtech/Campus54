@@ -3,7 +3,7 @@
 // name owns it; anyone else gets 409 and is asked for another. Abuse limits:
 // 20 submissions per minute per IP, scores must be possible for the time played,
 // nicknames are cleaned.
-const { pipeline } = require("./_redis");
+import { pipeline, json } from "../_redis.js";
 
 const BLOCKED = ["fuck", "shit", "bitch", "cunt", "nigg", "fag", "rape", "porn", "dick", "pussy", "whore", "slut", "nazi"];
 const MAX_POINTS_PER_SECOND = 2000; // the game cannot score faster than this
@@ -21,40 +21,37 @@ function cleanNick(raw) {
 // "Ada", "ada" and "A.D.A" count as the same name.
 const nameKey = (nick) => "c54:name:" + nick.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
-module.exports = async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
-  if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
+export async function onRequest({ request, env }) {
+  if (request.method !== "POST") return json(405, { error: "POST only" });
 
-  let body = req.body;
-  if (typeof body === "string") {
-    try { body = JSON.parse(body); } catch { body = null; }
-  }
-  if (!body || typeof body !== "object") return res.status(400).json({ error: "Bad request" });
+  let body;
+  try { body = await request.json(); } catch { body = null; }
+  if (!body || typeof body !== "object") return json(400, { error: "Bad request" });
 
   const id = typeof body.id === "string" && /^[a-z0-9-]{8,40}$/i.test(body.id) ? body.id : null;
   const nick = cleanNick(body.nick);
   const score = Number.isInteger(body.score) ? body.score : -1;
   const duration = typeof body.duration === "number" ? body.duration : -1;
-  if (!id) return res.status(400).json({ error: "Bad player id" });
-  if (!nick) return res.status(400).json({ error: "Pick another name (2-16 letters or numbers).", code: "bad-name" });
+  if (!id) return json(400, { error: "Bad player id" });
+  if (!nick) return json(400, { error: "Pick another name (2-16 letters or numbers).", code: "bad-name" });
   if (score < 0 || duration <= 0 || duration > MAX_DURATION || score > MAX_POINTS_PER_SECOND * duration + 5000) {
-    return res.status(400).json({ error: "That score could not be accepted." });
+    return json(400, { error: "That score could not be accepted." });
   }
 
-  const ip = String(req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   try {
-    const [hits] = await pipeline([["INCR", "c54:rate:" + ip], ["EXPIRE", "c54:rate:" + ip, "60", "NX"]]);
-    if (hits > 20) return res.status(429).json({ error: "Too many scores. Wait a minute." });
+    const [hits] = await pipeline(env, [["INCR", "c54:rate:" + ip], ["EXPIRE", "c54:rate:" + ip, "60", "NX"]]);
+    if (hits > 20) return json(429, { error: "Too many scores. Wait a minute." });
 
     // Claim the name if it is free; refuse if another player owns it.
     const key = nameKey(nick);
-    const [claimed, owner, oldNick] = await pipeline([
+    const [claimed, owner, oldNick] = await pipeline(env, [
       ["SET", key, id, "NX"],
       ["GET", key],
       ["HGET", "c54:player:" + id, "nick"],
     ]);
     if (owner !== id) {
-      return res.status(409).json({ error: "That name is taken. Pick another one.", code: "name-taken" });
+      return json(409, { error: "That name is taken. Pick another one.", code: "name-taken" });
     }
 
     const cmds = [];
@@ -64,12 +61,12 @@ module.exports = async function handler(req, res) {
     cmds.push(["ZADD", "c54:players", "GT", String(score), id]);
     cmds.push(["ZSCORE", "c54:players", id]);
     cmds.push(["ZREVRANK", "c54:players", id]);
-    const out = await pipeline(cmds);
+    const out = await pipeline(env, cmds);
     const best = Number(out[out.length - 2]);
     const rank = out[out.length - 1];
-    return res.status(200).json({ ok: true, best, improved: best === score, rank: rank == null ? null : rank + 1, newName: claimed === "OK" });
+    return json(200, { ok: true, best, improved: best === score, rank: rank == null ? null : rank + 1, newName: claimed === "OK" });
   } catch (err) {
     console.error("score save failed:", err.message);
-    return res.status(503).json({ error: "Ranking unavailable. Your score is kept on this device." });
+    return json(503, { error: "Ranking unavailable. Your score is kept on this device." });
   }
-};
+}
