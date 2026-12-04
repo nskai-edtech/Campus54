@@ -37,7 +37,7 @@ window.I18N = {
     "num.tracks": "THÈMES",
     "num.days": "JOURS",
     "num.panels": "PANELS",
-    "num.speakers": "ÉTUDIANTS INTERVENANTS",
+    "num.speakers": "INTERVENANTS",
 
     "about.eyebrow": "NIVEAU 01 · LE CONCEPT",
     "about.title": "Des intervenants du monde entier.<br>Des étudiants africains.<br><span style=\"color: #E00000;\">Une seule scène.</span>",
