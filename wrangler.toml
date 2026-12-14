@@ -1,0 +1,12 @@
+name = "campus54"
+compatibility_date = "2026-11-26"
+pages_build_output_dir = "."
+
+[vars]
+AWS_REGION = "us-east-1"
+MAIL_FROM = "Campus 54 <hello@mail.campus54.nskai.org>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "campus54"
+database_id = "fdd17cd3-876d-4519-87b3-c9f34d586487"

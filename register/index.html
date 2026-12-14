@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="reg.metaTitle">Register | Campus 54 by NSK AI</title>
+<meta name="theme-color" content="#FFC400">
+<link rel="canonical" href="https://campus54.nskai.org/register/">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/icon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/register/register.css">
+</head>
+<body class="reg">
+<header>
+<a href="/" class="brand"><img src="/assets/img/nsk-logo.png" alt="NSK AI"><span>CAMPUS 54</span></a>
+<div class="lang" role="group" aria-label="Language / Langue">
+<button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+<button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+</div>
+</header>
+<main>
+<div id="form-view">
+<p class="eyebrow" data-i18n="reg.eyebrow">28–30 JANUARY 2027 · ONLINE · FREE</p>
+<h1 data-i18n="reg.title">Register</h1>
+<p data-i18n="reg.intro">Save your place at Campus 54 by NSK AI.</p>
+<form id="reg-form">
+<label><span data-i18n="reg.name">Full name</span><input name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label><span data-i18n="reg.email">Email</span><input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<label><span data-i18n="reg.gender">Gender</span><select name="gender" required>
+<option value="" data-i18n="reg.choose">Choose…</option>
+<option value="female" data-i18n="reg.female">Female</option>
+<option value="male" data-i18n="reg.male">Male</option>
+</select></label>
+<label><span data-i18n="reg.age">Age range</span><select name="age" required>
+<option value="" data-i18n="reg.choose">Choose…</option>
+<option value="under-18" data-i18n="reg.under18">Under 18</option>
+<option value="18-24">18–24</option>
+<option value="25-34">25–34</option>
+<option value="35-44">35–44</option>
+<option value="45+">45+</option>
+</select></label>
+<label><span data-i18n="reg.country">Country</span><select name="country" required autocomplete="country"><option value="" data-i18n="reg.choose">Choose…</option></select></label>
+<label><span data-i18n="reg.org">School or organisation</span><input name="org" required minlength="2" maxlength="120" autocomplete="organization"></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="check"><input type="checkbox" name="consent" required><span data-i18n="reg.consent">NSK AI may store these details and email me about Campus 54. I can ask for them to be deleted at campus54@nskai.org. If I am under 18, a parent or guardian agrees.</span></label>
+<div id="turnstile"></div>
+<p class="err" id="err-invalid" role="alert" hidden data-i18n="reg.errInvalid">Please check every field and try again.</p>
+<p class="err" id="err-slow" role="alert" hidden data-i18n="reg.errSlow">Too many attempts. Wait a few minutes and try again.</p>
+<p class="err" id="err-bot" role="alert" hidden data-i18n="reg.errBot">The security check did not pass. Try again.</p>
+<p class="err" id="err-down" role="alert" hidden data-i18n="reg.errDown">Something went wrong. Check your connection and try again.</p>
+<button type="submit" class="btn go" data-i18n="reg.submit">▶ Register</button>
+</form>
+</div>
+<div id="done-view" hidden tabindex="-1">
+<p class="eyebrow" data-i18n="reg.doneEyebrow">LEVEL COMPLETE</p>
+<h1 data-i18n="reg.doneTitle">You're in.</h1>
+<p data-i18n="reg.doneText">Your place at Campus 54 is saved. A confirmation email is on its way; check your spam folder too.</p>
+<a class="btn go" data-discord href="https://discord.gg/whV2YMMT6" target="_blank" rel="noopener noreferrer" data-i18n="reg.discord">Join us on Discord</a>
+<a class="btn go alt" id="whatsapp" target="_blank" rel="noopener noreferrer" hidden data-i18n="reg.whatsapp">Follow on WhatsApp</a>
+<a href="/" data-i18n="reg.back">Back to Campus 54</a>
+</div>
+</main>
+<script src="/config.js"></script>
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+<script src="/register/register.js"></script>
+</body>
+</html>

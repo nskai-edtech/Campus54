@@ -17,6 +17,10 @@ window.CAMPUS54 = {
   // NSK AI Discord, opened by "Join the community" and the footer DISCORD button.
   discord: "https://discord.gg/whV2YMMT6",
   communityForm: "https://forms.gle/5GLqxYhzr8sLs78FA",
+  // WhatsApp channel link. While empty, the button after registering is hidden.
+  whatsapp: "",
+  // Cloudflare Turnstile site key (bot check on /register). Empty = off.
+  turnstileSiteKey: "",
   // Countdown target: 28 January 2027, 00:00 Lagos time (WAT, UTC+1)
   eventStart: "2027-01-28T00:00:00+01:00"
 };

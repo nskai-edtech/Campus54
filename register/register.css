@@ -1,0 +1,18 @@
+body.reg{background:#FFC400;color:#0A0A12}
+.reg header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fff;border-bottom:4px solid #0A0A12}
+.reg .brand{display:flex;align-items:center;gap:12px;color:#0A0A12;text-decoration:none;font:12px 'Press Start 2P',monospace}
+.reg .brand img{height:30px}
+.reg main{max-width:560px;margin:32px auto;padding:24px 20px;background:#fff;border:4px solid #0A0A12;box-shadow:8px 8px 0 #0A0A12;box-sizing:border-box;width:calc(100% - 32px)}
+.reg h1{font-family:'Argentum Sans',sans-serif;font-weight:900;text-transform:uppercase;font-size:48px;margin:8px 0}
+.reg .eyebrow{font:11px/1.6 'Press Start 2P',monospace;color:#E00000;margin:0}
+.reg form,.reg #done-view:not([hidden]){display:flex;flex-direction:column;gap:16px}
+.reg form label{display:flex;flex-direction:column;gap:6px;font-weight:800}
+.reg input:not([type=checkbox]),.reg select{font:500 16px 'Urbanist',sans-serif;padding:12px;border:3px solid #0A0A12;border-radius:0;background:#fff;color:#0A0A12;width:100%;box-sizing:border-box;min-height:50px}
+.reg form label.check{flex-direction:row;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
+.reg .check input{width:22px;height:22px;flex:none;accent-color:#E00000}
+.reg .go{display:flex;align-items:center;justify-content:center;min-height:56px;background:#E00000;color:#fff;border:4px solid #0A0A12;box-shadow:5px 5px 0 #0A0A12;font:800 18px 'Urbanist',sans-serif;text-decoration:none;cursor:pointer}
+.reg .go.alt{background:#0A0A12;box-shadow:5px 5px 0 #E00000}
+.reg .go[disabled]{opacity:.6;cursor:wait}
+.reg [hidden]{display:none!important}
+.reg .err{color:#B00000;font-weight:800;margin:0}
+.reg .hp{position:absolute;left:-9999px}
