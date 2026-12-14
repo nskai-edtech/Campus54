@@ -145,6 +145,7 @@ window.I18N = {
     "reg.doneText": "Votre place à Campus 54 est réservée. Un e-mail de confirmation arrive ; regardez aussi vos spams.",
     "reg.discord": "Rejoignez-nous sur Discord",
     "reg.whatsapp": "Suivez-nous sur WhatsApp",
+    "reg.follow": "SUIVEZ NSK AI",
     "reg.back": "Retour à Campus 54",
     "foot.tag": "54 pays.<br>Un seul campus mondial.",
     "foot.org": "Organisé par NSK AI",

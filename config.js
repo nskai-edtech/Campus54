@@ -18,7 +18,7 @@ window.CAMPUS54 = {
   discord: "https://discord.gg/whV2YMMT6",
   communityForm: "https://forms.gle/5GLqxYhzr8sLs78FA",
   // WhatsApp channel link. While empty, the button after registering is hidden.
-  whatsapp: "",
+  whatsapp: "https://whatsapp.com/channel/0029VbEiECoJZg3zb3cPci2m",
   // Cloudflare Turnstile site key (bot check on /register). Empty = off.
   turnstileSiteKey: "",
   // Countdown target: 28 January 2027, 00:00 Lagos time (WAT, UTC+1)

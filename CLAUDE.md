@@ -29,7 +29,8 @@ The CLOUDFLARE_API_TOKEN in the shell cannot use Pages, so unset it and use the 
 
 ## Registration (/register)
 - Page in `register/`; `functions/api/register.js` saves to the D1 database (binding `DB`, table in `db/schema.sql`) and emails a confirmation through Amazon SES (`functions/_ses.js`, text in `functions/_confirm.js`).
-- Secrets on the Pages project: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `MAIL_FROM`, `ADMIN_TOKEN`; optional `TURNSTILE_SECRET`, `WHATSAPP_URL`.
+- Secrets on the Pages project: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `ADMIN_TOKEN`; `AWS_REGION` and `MAIL_FROM` are in `wrangler.toml`; optional `TURNSTILE_SECRET`.
+- Social and WhatsApp links are repeated in `functions/_confirm.js`, `register/index.html` and `config.js`.
 - `/api/admin` (password = `ADMIN_TOKEN`): GET downloads the CSV, POST sends up to 20 unsent confirmations.
 
 ## Checks
