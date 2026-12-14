@@ -43,7 +43,7 @@ export async function onRequest({ request, env, waitUntil }) {
   const org = clean(body.org, 120);
   const country = typeof body.country === "string" && /^[A-Z]{2}$/.test(body.country) ? body.country : "";
   const lang = body.lang === "fr" ? "fr" : "en";
-  if (name.length < 2 || org.length < 2 || !country || !GENDERS.includes(body.gender) || !AGES.includes(body.age) ||
+  if (name.length < 2 || !country || !GENDERS.includes(body.gender) || !AGES.includes(body.age) ||
       !/^[^\s@,;"]+@[^\s@,;"]+\.[^\s@,;"]{2,}$/.test(email) || body.consent !== true) {
     return json(400, { code: "invalid" });
   }

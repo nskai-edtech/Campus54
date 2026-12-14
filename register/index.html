@@ -43,7 +43,7 @@
 <option value="45+">45+</option>
 </select></label>
 <label><span data-i18n="reg.country">Country</span><select name="country" required autocomplete="country"><option value="" data-i18n="reg.choose">Choose…</option></select></label>
-<label><span data-i18n="reg.org">School or organisation</span><input name="org" required minlength="2" maxlength="120" autocomplete="organization"></label>
+<label><span data-i18n="reg.org">School or organisation (optional)</span><input name="org" maxlength="120" autocomplete="organization"></label>
 <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <label class="check"><input type="checkbox" name="consent" required><span data-i18n="reg.consent">NSK AI may store these details and email me about Campus 54. I can ask for them to be deleted at campus54@nskai.org. If I am under 18, a parent or guardian agrees.</span></label>
 <div id="turnstile"></div>
@@ -58,6 +58,25 @@
 <p class="eyebrow" data-i18n="reg.doneEyebrow">LEVEL COMPLETE</p>
 <h1 data-i18n="reg.doneTitle">You're in.</h1>
 <p data-i18n="reg.doneText">Your place at Campus 54 is saved. A confirmation email is on its way; check your spam folder too.</p>
+<section id="card-box">
+<h2 data-i18n="card.title">Make your card</h2>
+<p data-i18n="card.intro">Add your photo, pick a planet, then post it. Your photo stays on your phone.</p>
+<label class="btn go alt" for="card-photo" data-i18n="card.photo">Add your photo</label>
+<input id="card-photo" type="file" accept="image/*" class="hp">
+<div class="planets">
+<button type="button" data-planet="mars" aria-pressed="true" data-i18n="card.mars">Mars</button>
+<button type="button" data-planet="earth" aria-pressed="false" data-i18n="card.earth">Earth</button>
+<button type="button" data-planet="jupiter" aria-pressed="false" data-i18n="card.jupiter">Jupiter</button>
+<button type="button" data-planet="saturn" aria-pressed="false" data-i18n="card.saturn">Saturn</button>
+<button type="button" data-planet="neptune" aria-pressed="false" data-i18n="card.neptune">Neptune</button>
+</div>
+<img id="card-preview" alt="" data-i18n-attr="alt:card.alt">
+<canvas id="card" width="1080" height="1350" hidden></canvas>
+<button type="button" id="card-share" class="btn go" hidden data-i18n="card.share">Share</button>
+<button type="button" id="card-save" class="btn go" data-i18n="card.save">Download</button>
+<p id="card-caption" data-i18n="card.caption">I'll be attending Campus 54, the free online global AI summit by NSK AI, 28–30 January 2027. Register: https://campus54.nskai.org/register/ #Campus54</p>
+<button type="button" id="card-copy" class="btn go alt" data-i18n="card.copy">Copy caption</button>
+</section>
 <a class="btn go" data-discord href="https://discord.gg/whV2YMMT6" target="_blank" rel="noopener noreferrer" data-i18n="reg.discord">Join us on Discord</a>
 <a class="btn go alt" id="whatsapp" target="_blank" rel="noopener noreferrer" hidden data-i18n="reg.whatsapp">Follow on WhatsApp</a>
 <p class="eyebrow" data-i18n="reg.follow">FOLLOW NSK AI</p>
@@ -74,6 +93,7 @@
 <script src="/config.js"></script>
 <script src="/i18n.js"></script>
 <script src="/app.js"></script>
+<script src="/register/card.js"></script>
 <script src="/register/register.js"></script>
 </body>
 </html>

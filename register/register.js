@@ -67,6 +67,7 @@
         var done = document.getElementById("done-view");
         done.hidden = false;
         done.focus();
+        window.makeCard({ name: f.name.value.trim(), org: f.org.value.trim(), country: f.country.value });
         window.scrollTo(0, 0);
         return;
       }

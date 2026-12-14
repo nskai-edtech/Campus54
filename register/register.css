@@ -19,3 +19,11 @@ body.reg{background:#FFC400;color:#0A0A12}
 .reg .socials{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .reg .socials a{display:flex;align-items:center;justify-content:center;min-height:48px;border:3px solid #0A0A12;box-shadow:4px 4px 0 #E00000;color:#0A0A12;font-weight:800;text-decoration:none}
 .reg .socials a:last-child{grid-column:1/-1}
+.reg #card-box{display:flex;flex-direction:column;gap:14px;border-top:4px solid #0A0A12;border-bottom:4px solid #0A0A12;padding:16px 0}
+.reg #card-box h2{font-family:'Argentum Sans',sans-serif;text-transform:uppercase;margin:0}
+.reg #card-box p{margin:0}
+.reg .planets{display:flex;flex-wrap:wrap;gap:8px}
+.reg .planets button{flex:1;min-height:44px;border:3px solid #0A0A12;background:#fff;font:800 15px Urbanist,sans-serif;color:#0A0A12;cursor:pointer}
+.reg .planets button[aria-pressed=true]{background:#0A0A12;color:#FFC400}
+.reg #card-preview{width:100%;height:auto;aspect-ratio:4/5}
+.reg #card-caption{background:#F4F4F4;border:3px dashed #0A0A12;padding:12px;font-size:15px;overflow-wrap:anywhere}

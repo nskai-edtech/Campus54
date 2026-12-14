@@ -22,7 +22,7 @@ The landing page for Campus 54, a free, fully virtual global AI summit by NSK AI
 ## Deploy (Cloudflare Pages, no Git integration)
 Deploy only the public files, so CLAUDE.md, README.md and functions/ are not uploaded as pages. From the repo root (functions/ is picked up from there):
 ```
-S=$(mktemp -d) && git ls-files | grep -v -e '^functions/' -e '^db/' -e '^wrangler.toml$' -e '^CLAUDE.md$' -e '^README.md$' | tar -cf - -T - | tar -xf - -C "$S"
+S=$(mktemp -d) && git ls-files | grep -v -e '^functions/' -e '^db/' -e '^scripts/' -e '^wrangler.toml$' -e '^CLAUDE.md$' -e '^README.md$' | tar -cf - -T - | tar -xf - -C "$S"
 env -u CLOUDFLARE_API_TOKEN npx wrangler pages deploy "$S" --project-name campus54 --branch main
 ```
 The CLOUDFLARE_API_TOKEN in the shell cannot use Pages, so unset it and use the `wrangler login` session. Uploads sometimes fail with "fetch failed": just retry.
@@ -30,6 +30,7 @@ The CLOUDFLARE_API_TOKEN in the shell cannot use Pages, so unset it and use the 
 ## Registration (/register)
 - Page in `register/`; `functions/api/register.js` saves to the D1 database (binding `DB`, table in `db/schema.sql`) and emails a confirmation through Amazon SES (`functions/_ses.js`, text in `functions/_confirm.js`).
 - Secrets on the Pages project: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `ADMIN_TOKEN`; `AWS_REGION` and `MAIL_FROM` are in `wrangler.toml`; optional `TURNSTILE_SECRET`.
+- The "I'll be attending" card is drawn in the browser by `register/card.js` over the images in `assets/cards/`, made by `python scripts/cards.py`.
 - Social and WhatsApp links are repeated in `functions/_confirm.js`, `register/index.html` and `config.js`.
 - `/api/admin` (password = `ADMIN_TOKEN`): GET downloads the CSV, POST sends up to 20 unsent confirmations.
 
