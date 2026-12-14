@@ -22,7 +22,7 @@ The landing page for Campus 54, a free, fully virtual global AI summit by NSK AI
 ## Deploy (Cloudflare Pages, no Git integration)
 Deploy only the public files, so CLAUDE.md, README.md and functions/ are not uploaded as pages. From the repo root (functions/ is picked up from there):
 ```
-S=$(mktemp -d) && git ls-files | grep -v -e '^functions/' -e '^db/' -e '^scripts/' -e '^wrangler.toml$' -e '^CLAUDE.md$' -e '^README.md$' | tar -cf - -T - | tar -xf - -C "$S"
+S=$(mktemp -d) && git ls-files | grep -v -e '^functions/' -e '^db/' -e '^scripts/' -e '^.gitignore$' -e '^wrangler.toml$' -e '^CLAUDE.md$' -e '^README.md$' | tar -cf - -T - | tar -xf - -C "$S"
 env -u CLOUDFLARE_API_TOKEN npx wrangler pages deploy "$S" --project-name campus54 --branch main
 ```
 The CLOUDFLARE_API_TOKEN in the shell cannot use Pages, so unset it and use the `wrangler login` session. Uploads sometimes fail with "fetch failed": just retry.
